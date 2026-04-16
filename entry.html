@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXT ICON PROJECT エントリーフォーム</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f0;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gray: #1e1e1e;
+      --gray-mid: #2e2e2e;
+      --border: #3a3a3a;
+      --text-muted: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 40px 16px 80px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .header-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 4px;
+      font-size: 11px;
+      padding: 4px 16px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 8vw, 72px);
+      letter-spacing: 8px;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), #a07830);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 3px;
+      margin-top: 10px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 20px auto;
+    }
+
+    .form-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--gray);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .card-top-bar {
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light), var(--gold));
+    }
+
+    .form-inner { padding: 40px 40px 48px; }
+
+    @media (max-width: 600px) {
+      .form-inner { padding: 28px 20px 36px; }
+    }
+
+    .field { margin-bottom: 28px; }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .required {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      letter-spacing: 1px;
+      border-radius: 1px;
+    }
+
+    .optional { font-size: 11px; color: var(--text-muted); }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background: var(--gray-mid);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--white);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201,168,76,0.15);
+    }
+
+    input::placeholder, textarea::placeholder { color: #555; }
+
+    textarea { resize: vertical; min-height: 100px; line-height: 1.7; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    @media (max-width: 480px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin: 36px 0 24px;
+    }
+
+    .section-title:first-child { margin-top: 0; }
+
+    .terms-box {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px;
+      height: 340px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.9;
+      color: #aaa;
+    }
+
+    .terms-box::-webkit-scrollbar { width: 4px; }
+    .terms-box::-webkit-scrollbar-track { background: #1a1a1a; }
+    .terms-box::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    .terms-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .terms-box h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+      margin: 16px 0 6px;
+      letter-spacing: 1px;
+    }
+
+    .terms-box p { margin-bottom: 8px; }
+
+    .terms-hint {
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    .agree-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      border-radius: 1px;
+      cursor: pointer;
+      margin-top: 2px;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .agree-row input[type="checkbox"]:checked { background: var(--gold); }
+
+    .agree-row input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 4px; top: 1px;
+      width: 5px; height: 10px;
+      border: 2px solid var(--black);
+      border-top: none; border-left: none;
+      transform: rotate(45deg);
+    }
+
+    .agree-label { font-size: 13px; line-height: 1.7; color: var(--white); cursor: pointer; }
+    .agree-label span { color: var(--gold); font-weight: 500; }
+
+    .submit-area { text-align: center; margin-top: 40px; }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--black);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 5px;
+      padding: 16px 56px;
+      border: none;
+      border-radius: 1px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .submit-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .submit-btn:disabled {
+      background: var(--gray-mid);
+      color: var(--text-muted);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* 送信中スピナー */
+    .spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top-color: var(--black);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* エラーメッセージ */
+    .error-msg {
+      display: none;
+      text-align: center;
+      color: #e07070;
+      font-size: 13px;
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+
+    /* 成功画面 */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .success-msg .icon { font-size: 40px; margin-bottom: 16px; }
+
+    .success-msg h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 5px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .success-msg p { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-badge">ENTRY FORM</div>
+    <h1>NEXT ICON PROJECT</h1>
+    <div class="divider"></div>
+    <p class="header-sub">エントリー申込フォーム</p>
+  </div>
+
+  <div class="form-card">
+    <div class="card-top-bar"></div>
+    <div class="form-inner">
+
+      <!-- 成功メッセージ -->
+      <div class="success-msg" id="successMsg">
+        <div class="icon">✦</div>
+        <h2>ENTRY COMPLETE</h2>
+        <p>エントリーを受け付けました。<br>確認のご連絡をお待ちください。</p>
+      </div>
+
+      <!-- フォーム本体 -->
+      <form id="entryForm" novalidate>
+
+        <div class="section-title">PARTICIPANT INFO</div>
+
+        <div class="field">
+          <label>名前（本名）<span class="required">必須</span></label>
+          <input type="text" id="name" placeholder="山田 太郎" required>
+        </div>
+
+        <div class="field">
+          <label>ダンサーネーム <span class="optional">任意</span></label>
+          <input type="text" id="dancerName" placeholder="例：TARO">
+        </div>
+
+        <div class="field">
+          <label>保護者名 <span class="optional">未成年の方のみ</span></label>
+          <input type="text" id="parentName" placeholder="山田 花子">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>学年 <span class="required">必須</span></label>
+            <input type="text" id="grade" placeholder="例：高校2年生">
+          </div>
+          <div class="field">
+            <label>年齢 <span class="required">必須</span></label>
+            <input type="number" id="age" placeholder="例：16" min="1" max="99">
+          </div>
+        </div>
+
+        <div class="section-title">SNS ACCOUNT</div>
+
+        <div class="field">
+          <label>Instagram <span class="optional">任意</span></label>
+          <input type="text" id="instagram" placeholder="@username">
+        </div>
+
+        <div class="field">
+          <label>TikTok <span class="optional">任意</span></label>
+          <input type="text" id="tiktok" placeholder="@username">
+        </div>
+
+        <div class="section-title">MESSAGE</div>
+
+        <div class="field">
+          <label>一言メッセージ <span class="optional">任意</span></label>
+          <textarea id="message" placeholder="意気込みや自己紹介など、自由にどうぞ！"></textarea>
+        </div>
+
+        <div class="section-title">TERMS &amp; PRIVACY</div>
+
+        <div class="terms-box" id="termsBox">
+          <h2>NEXT ICON PROJECT 大会規約</h2>
+
+          <h3>第1条（大会名）</h3>
+          <p>本大会の名称は「NEXT ICON PROJECT」（以下「本大会」という）とする。</p>
+
+          <h3>第2条（目的）</h3>
+          <p>本大会は、出演者・参加者の表現力、技術、協調性、舞台上での魅力を発揮する機会を提供し、健全かつ円滑な大会運営を行うことを目的とする。</p>
+
+          <h3>第3条（主催・運営）</h3>
+          <p>1. 本大会の主催者および運営者は、主催者が別途定める。</p>
+          <p>2. 主催者は、本大会の運営上必要と判断した場合、事前の通知なく本規約の内容を変更することができる。</p>
+
+          <h3>第4条（参加資格）</h3>
+          <p>1. 本大会への参加資格は、主催者が別途定める応募条件を満たす者とする。</p>
+          <p>2. 参加者は、主催者が定める案内、注意事項、各種ルールを遵守しなければならない。</p>
+
+          <h3>第5条（申込および参加確定）</h3>
+          <p>1. 参加申込は、主催者指定の方法により行うものとする。</p>
+          <p>2. 申込内容に虚偽、誤記、記入漏れがある場合、参加を無効とすることがある。</p>
+          <p>3. 参加確定後であっても、主催者が不適切と判断した場合は、参加を取り消すことがある。</p>
+
+          <h3>第6条（参加費等）</h3>
+          <p>1. 参加費、衣装費、交通費、宿泊費その他参加に必要な費用は、原則として参加者の負担とする。</p>
+          <p>2. 参加費の有無、金額、支払方法、返金条件は、主催者の案内に従うものとする。</p>
+
+          <h3>第7条（集合・受付）</h3>
+          <p>1. 参加者は、主催者が指定する時間までに会場へ集合し、受付を完了しなければならない。</p>
+          <p>2. 遅刻、未受付、連絡不通の場合は、失格または不参加扱いとなる場合がある。</p>
+
+          <h3>第8条（服装・持ち物）</h3>
+          <p>1. 服装、衣装、靴、持ち物は、主催者の指定に従うものとする。</p>
+          <p>2. 安全管理上または演出上不適切と判断される物品の持ち込みを禁止する場合がある。</p>
+
+          <h3>第9条（大会進行）</h3>
+          <p>1. 大会の進行、審査、結果に関しては、主催者の判断を最終とする。</p>
+          <p>2. 参加者は進行上の指示に従うものとする。</p>
+
+          <br>
+          <h2>NEXT ICON PROJECT プライバシーポリシー</h2>
+
+          <h3>第1条（基本方針）</h3>
+          <p>当事務局は、個人情報の保護に関する法律その他関係法令およびガイドラインを遵守し、参加者、スタッフ、参加者の保護者、関係者の個人情報を適切に取り扱います。</p>
+
+          <h3>第2条（取得する個人情報）</h3>
+          <p>当事務局は、本大会の運営に必要な範囲で、次の情報を取得する場合があります。</p>
+          <p>氏名・ふりがな・年齢・生年月日・性別 / 住所・電話番号・メールアドレス / 所属名・グループ名・出演名 / 保護者情報（未成年者の場合）/ 申込内容・参加履歴・審査に関する情報 / 当日の写真・動画・音声・記録データ</p>
+
+          <h3>第3条（利用目的）</h3>
+          <p>参加申込の受付・確認・管理 / 本大会に関する連絡・案内・資料送付 / 受付・出欠確認・本人確認 / 審査・集計・結果通知・表彰運営 / 会場運営・安全管理・緊急時対応 / 写真・動画・記録物の撮影・保管・編集・広報利用</p>
+
+          <h3>第4条（個人情報の管理）</h3>
+          <p>当事務局は、個人情報の漏えい、滅失、毀損、改ざん、不正アクセス等を防止するため、必要かつ適切な安全管理措置を講じます。</p>
+
+          <h3>第5条（写真・動画・音声の取扱い）</h3>
+          <p>本大会中に撮影された写真、動画、音声、記録物等は、大会記録、運営報告、広報、宣伝、アーカイブの目的で使用することがあります。</p>
+
+          <h3>第6条（開示・訂正・削除等）</h3>
+          <p>本人または保護者から、当事務局が保有する個人情報の開示、訂正、追加、削除、利用停止等の申し出があった場合、法令に従い適切に対応します。</p>
+        </div>
+        <p class="terms-hint">↑ スクロールして内容を確認してください</p>
+
+        <label class="agree-row">
+          <input type="checkbox" id="agreeCheck">
+          <span class="agree-label">
+            上記の<span>大会規約</span>および<span>プライバシーポリシー</span>を読み、内容に同意します。
+          </span>
+        </label>
+
+        <div class="submit-area">
+          <button type="submit" class="submit-btn" id="submitBtn" disabled>
+            <span class="spinner" id="spinner"></span>
+            <span id="btnText">ENTRY SUBMIT</span>
+          </button>
+          <p class="error-msg" id="errorMsg">送信に失敗しました。<br>時間をおいて再度お試しください。</p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // ★ここにApps ScriptのデプロイURLを貼り付けてください★
+    // 例: https://script.google.com/macros/s/XXXXX/exec
+    // =====================================================
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyg3vf7CK98YigP9dYkn9GIa_NQBkBBMScHpv9bFneMvN6oAc3AdVxVKPpV6CMHeam8/exec';
+
+    const agreeCheck = document.getElementById('agreeCheck');
+    const submitBtn  = document.getElementById('submitBtn');
+    const spinner    = document.getElementById('spinner');
+    const btnText    = document.getElementById('btnText');
+    const errorMsg   = document.getElementById('errorMsg');
+    const form       = document.getElementById('entryForm');
+    const successMsg = document.getElementById('successMsg');
+
+    // 同意チェックで送信ボタン活性化
+    agreeCheck.addEventListener('change', () => {
+      submitBtn.disabled = !agreeCheck.checked;
+    });
+
+    // フォーム送信
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name  = document.getElementById('name').value.trim();
+      const grade = document.getElementById('grade').value.trim();
+      const age   = document.getElementById('age').value.trim();
+
+      if (!name)  { alert('名前を入力してください。'); return; }
+      if (!grade) { alert('学年を入力してください。'); return; }
+      if (!age)   { alert('年齢を入力してください。'); return; }
+
+      // 送信中UI
+      submitBtn.disabled = true;
+      spinner.style.display = 'block';
+      btnText.textContent = 'SENDING...';
+      errorMsg.style.display = 'none';
+
+      const payload = {
+        name:        name,
+        dancerName:  document.getElementById('dancerName').value.trim(),
+        parentName:  document.getElementById('parentName').value.trim(),
+        grade:       grade,
+        age:         age,
+        instagram:   document.getElementById('instagram').value.trim(),
+        tiktok:      document.getElementById('tiktok').value.trim(),
+        message:     document.getElementById('message').value.trim(),
+      };
+
+      try {
+        // Apps Scriptはno-corsで送信（レスポンスはopaqueになるがデータは届く）
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        // 成功表示
+        form.style.display = 'none';
+        successMsg.style.display = 'block';
+
+      } catch (err) {
+        // エラー表示
+        spinner.style.display = 'none';
+        btnText.textContent = 'ENTRY SUBMIT';
+        submitBtn.disabled = false;
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
